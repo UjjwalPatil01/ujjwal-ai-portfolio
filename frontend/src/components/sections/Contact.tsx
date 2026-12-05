@@ -138,8 +138,8 @@ ${formValues.email.trim()}`
         <Reveal>
           <SectionHeading
             eyebrow="Contact & Opportunities"
-            title="Let's Discuss Entry-Level AI/ML & Python Backend Roles"
-            description="Whether you are hiring for an entry-level AI/ML Engineer, Generative AI Engineer, or Python Backend Developer role, feel free to send a message via the FastAPI contact service or reach out directly by email."
+            title="Let's Connect on Python Backend & Generative AI Roles"
+            description="If you are hiring for a Python Backend Developer, Junior Generative AI Engineer, or LLM Application Developer role, feel free to send a message below or reach out directly by email."
           />
         </Reveal>
 
@@ -151,7 +151,7 @@ ${formValues.email.trim()}`
                 <div>
                   <h3 className="text-xl font-bold text-white">Direct Contact Channels</h3>
                   <p className="text-sm text-slate-400 mt-1">
-                    Available for full-time entry-level roles, technical interviews, and engineering discussions.
+                    Available for junior Python backend and Generative AI roles, technical interviews, and project discussions.
                   </p>
                 </div>
 
@@ -279,7 +279,7 @@ ${formValues.email.trim()}`
                   <div>
                     <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Validated by Pydantic &amp; persisted via FastAPI (`POST /api/contact`).
+                      Validated by Pydantic &amp; persisted via FastAPI (POST /api/contact).
                     </p>
                   </div>
                 </div>
@@ -366,7 +366,7 @@ ${formValues.email.trim()}`
                     name="subject"
                     type="text"
                     maxLength={150}
-                    placeholder="e.g., Entry-Level AI/ML Engineer Opportunity"
+                    placeholder="e.g., Python Backend / Junior GenAI Developer Role"
                     value={formValues.subject}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.subject)}

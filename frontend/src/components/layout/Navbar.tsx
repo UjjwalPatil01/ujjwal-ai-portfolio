@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5 text-cyan-400 opacity-80" aria-hidden="true" />
             </span>
             <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
-              AI/ML &amp; Python Backend
+              Python • GenAI • LLMs
             </span>
           </div>
         </Link>

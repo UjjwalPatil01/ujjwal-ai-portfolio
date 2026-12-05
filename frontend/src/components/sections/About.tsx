@@ -15,8 +15,8 @@ export const About: React.FC = () => {
         <Reveal>
           <SectionHeading
             eyebrow="About Me"
-            title="Engineering Practical Connections Between AI Models & Backend Systems"
-            description="Focused on turning transformer models, retrieval pipelines, and structured APIs into reliable, usable software."
+            title="Python Backends & Practical Generative AI Applications"
+            description="Focused on turning retrieval pipelines, LLM integrations, and structured Python APIs into reliable software."
           />
         </Reveal>
 
@@ -77,23 +77,23 @@ export const About: React.FC = () => {
                 <div className="pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
                     <Cpu className="w-5 h-5 text-cyan-400 mb-2" />
-                    <h4 className="text-sm font-semibold text-white">Applied AI &amp; RAG</h4>
+                    <h4 className="text-sm font-semibold text-white">RAG &amp; LLM Apps</h4>
                     <p className="text-xs text-slate-400 mt-1">
-                      Document ingestion, FAISS similarity search, and source-grounded LLM responses.
+                      PDF ingestion, FAISS similarity search, and source-grounded LLM responses.
                     </p>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
                     <Code className="w-5 h-5 text-blue-400 mb-2" />
                     <h4 className="text-sm font-semibold text-white">Python Backends</h4>
                     <p className="text-xs text-slate-400 mt-1">
-                      FastAPI &amp; Flask services, Pydantic validation, SQL persistence, and REST integration.
+                      Flask &amp; FastAPI services, Pydantic validation, JWT auth, Celery, and SQL storage.
                     </p>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
                     <BookOpen className="w-5 h-5 text-violet-400 mb-2" />
-                    <h4 className="text-sm font-semibold text-white">Multilingual NLP</h4>
+                    <h4 className="text-sm font-semibold text-white">Applied NLP</h4>
                     <p className="text-xs text-slate-400 mt-1">
-                      XLM-RoBERTa transformer fine-tuning and inference for regional Indian languages.
+                      Integrating trained XLM-RoBERTa models into backend APIs for regional-language text.
                     </p>
                   </div>
                 </div>
@@ -106,10 +106,10 @@ export const About: React.FC = () => {
                   <GraduationCap className="w-6 h-6 text-cyan-400 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-sm font-semibold text-white">
-                      Open to Entry-Level Engineering Opportunities
+                      Open to Junior Engineering Opportunities
                     </h4>
                     <p className="text-xs text-slate-300 mt-0.5">
-                      AI/ML Engineer • Generative AI Engineer • Python Developer • AI Backend Developer
+                      Python Backend Developer • Junior Generative AI Engineer • LLM Application Developer
                     </p>
                   </div>
                 </div>

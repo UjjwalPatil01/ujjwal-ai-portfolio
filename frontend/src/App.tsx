@@ -1,14 +1,19 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { HomePage } from './pages/HomePage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ResumeModalProvider, useResumeModal } from './context/ResumeModalContext';
 import { ResumeViewerModal } from './components/ui/ResumeViewerModal';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { CustomCursor } from './components/animations/CustomCursor';
-import { RoamingPikachu } from './components/animations/RoamingPikachu';
+
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const ResumeModalConsumer: React.FC = () => {
   const { isOpen, closeResumeModal } = useResumeModal();
@@ -23,7 +28,7 @@ export const App: React.FC = () => {
           {/* Top Scroll Progress Bar */}
           <ScrollProgressBar />
 
-          {/* Interactive Custom Animated Cursor */}
+          {/* Subtle Two-Layer Developer Cursor */}
           <CustomCursor />
 
           <a
@@ -36,16 +41,22 @@ export const App: React.FC = () => {
           <Navbar />
 
           <div className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            </Routes>
+            <Suspense
+              fallback={
+                <div className="max-w-5xl mx-auto px-4 py-24 text-center text-sm font-mono text-slate-400">
+                  Loading view...
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
           </div>
 
           <Footer />
-
-          {/* Shimeji-Style Roaming Pikachu Mascot */}
-          <RoamingPikachu />
 
           {/* In-Page Interactive Resume Viewer Modal */}
           <ResumeModalConsumer />

@@ -15,9 +15,9 @@ export const Research: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Research & Publication"
-            title="Peer-Reviewed Research in Multilingual NLP & Mental Health Detection"
-            description="Investigating transformer adaptation and Selective Layer Freezing (SLF) for regional Indian language social media analysis."
+            eyebrow="Publication"
+            title="Published Undergraduate Paper in Regional-Language NLP"
+            description="Co-authored paper applying Selective Layer Freezing (SLF) on XLM-RoBERTa for Marathi social media text classification, supporting our MoodMate team project."
           />
         </Reveal>
 
@@ -52,7 +52,7 @@ export const Research: React.FC = () => {
               <div className="lg:col-span-7 p-5 rounded-xl bg-slate-900/75 border border-slate-800/90">
                 <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-2 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Research Overview &amp; Relevance to Multilingual AI
+                  Publication Summary &amp; Engineering Context
                 </h4>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {researchPublication.abstractSummary}

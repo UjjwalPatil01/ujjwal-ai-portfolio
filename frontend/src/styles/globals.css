@@ -83,3 +83,166 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* Premium Two-Layer Custom Cursor (fine pointer + hover devices only) */
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor label {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"],
+  html.has-custom-cursor [contenteditable=""] {
+    cursor: text !important;
+  }
+
+  html.has-custom-cursor input[type="button"],
+  html.has-custom-cursor input[type="submit"],
+  html.has-custom-cursor input[type="reset"],
+  html.has-custom-cursor input[type="checkbox"],
+  html.has-custom-cursor input[type="radio"] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor iframe,
+  html.has-custom-cursor select,
+  html.has-custom-cursor embed,
+  html.has-custom-cursor object {
+    cursor: auto !important;
+  }
+}
+
+.custom-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring-pos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.custom-cursor-dot {
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.custom-cursor-dot-core {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #67e8f9, #22d3ee 60%, #3b82f6);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.custom-cursor-dot[data-state="link"] .custom-cursor-dot-core {
+  transform: scale(0.85);
+}
+
+.custom-cursor-dot[data-state="button"] .custom-cursor-dot-core {
+  transform: scale(0.75);
+}
+
+.custom-cursor-dot[data-state="nav"] .custom-cursor-dot-core {
+  transform: scale(0.9);
+}
+
+.custom-cursor-dot[data-state="icon"] .custom-cursor-dot-core {
+  transform: scale(1.15);
+}
+
+.custom-cursor-dot[data-pressed="true"] .custom-cursor-dot-core {
+  transform: scale(0.65);
+}
+
+.custom-cursor-ring-pos {
+  margin-left: -17px;
+  margin-top: -17px;
+}
+
+.custom-cursor-ring {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: transparent;
+  opacity: 0;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.14);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 220ms ease,
+    opacity 180ms ease;
+}
+
+.custom-cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.78),
+    rgba(59, 130, 246, 0.68),
+    rgba(139, 92, 246, 0.78)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.custom-cursor-ring[data-state="link"] {
+  transform: scale(1.3);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+}
+
+.custom-cursor-ring[data-state="button"] {
+  transform: scale(1.42);
+  background-color: rgba(34, 211, 238, 0.08);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.22);
+}
+
+.custom-cursor-ring[data-state="card"] {
+  transform: scale(1.38);
+  background-color: rgba(59, 130, 246, 0.04);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.18);
+}
+
+.custom-cursor-ring[data-state="nav"] {
+  transform: scale(1.22);
+  background-color: rgba(34, 211, 238, 0.05);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+}
+
+.custom-cursor-ring[data-state="icon"] {
+  transform: scale(1.18);
+  background-color: rgba(34, 211, 238, 0.06);
+}
+
+.custom-cursor-ring[data-pressed="true"] {
+  transform: scale(0.88);
+}

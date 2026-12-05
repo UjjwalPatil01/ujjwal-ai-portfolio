@@ -211,24 +211,24 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
   }
 
   return (
-    <div className="w-full rounded-xl bg-slate-950/90 border border-violet-500/25 p-3 sm:p-4 overflow-hidden">
+    <div className="w-full rounded-xl bg-slate-950/90 border border-blue-500/25 p-3 sm:p-4 overflow-hidden">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-violet-300">
-          CodeNova • Automated LLM Code Review Architecture
+        <span className="text-[11px] font-mono uppercase tracking-wider text-blue-300">
+          CodeNova • Flask + Celery + Gemini Code Review Architecture
         </span>
         <span className="text-[10px] font-mono text-slate-400">
-          Monaco Editor → Python API → LLM Review → Pydantic Schema
+          Monaco UI → Flask + JWT → Celery/Redis + Gemini → SQLite
         </span>
       </div>
       <svg
         viewBox="0 0 680 165"
         className="w-full h-auto"
         role="img"
-        aria-label="CodeNova architecture diagram showing React and Monaco Editor frontend, Python backend API, LLM static and security code analysis, and Pydantic schema validation"
+        aria-label="CodeNova architecture diagram showing React and Monaco Editor frontend, Python Flask API with JWT and bcrypt auth, Celery and Redis async workers calling Google Gemini API, and Pydantic-validated reviews persisted in SQLite"
       >
         <defs>
           <marker id="arrowViolet" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa" />
+            <path d="M0,0 L8,4 L0,8 Z" fill="#60a5fa" />
           </marker>
         </defs>
 
@@ -244,63 +244,63 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
           Monaco Code Editor
         </text>
         <text x="81" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Language Selector
+          JWT Session Auth
         </text>
 
-        <line x1="150" y1="82" x2="182" y2="82" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
+        <line x1="150" y1="82" x2="182" y2="82" stroke="#60a5fa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
 
-        {/* Step 2: Python Backend API */}
+        {/* Step 2: Python Flask API */}
         <rect x="186" y="28" width="144" height="108" rx="10" fill="#0f172a" stroke="#3b82f6" strokeWidth="1.6" />
         <text x="258" y="53" textAnchor="middle" fill="#60a5fa" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
-          2. Python REST API
+          2. Flask REST API
         </text>
         <text x="258" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5" fontFamily="sans-serif">
-          Payload Sanitization
+          JWT &amp; bcrypt Auth
         </text>
         <text x="258" y="91" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          JWT Auth & Routing
-        </text>
-        <text x="258" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Docker / Render Host
-        </text>
-
-        <line x1="330" y1="82" x2="362" y2="82" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
-
-        {/* Step 3: LLM Code Analysis */}
-        <rect x="366" y="28" width="146" height="108" rx="10" fill="#0f172a" stroke="#22d3ee" strokeWidth="1.6" />
-        <text x="439" y="53" textAnchor="middle" fill="#22d3ee" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
-          3. LLM Code Review
-        </text>
-        <text x="439" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5" fontFamily="sans-serif">
-          Structured Prompting
-        </text>
-        <text x="439" y="91" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Bug & Security Scan
-        </text>
-        <text x="439" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Complexity & Refactor
-        </text>
-
-        <line x1="512" y1="82" x2="544" y2="82" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
-
-        {/* Step 4: Validated Output */}
-        <rect x="548" y="28" width="120" height="108" rx="10" fill="#0f172a" stroke="#10b981" strokeWidth="1.6" />
-        <text x="608" y="53" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
-          4. AI Insights
-        </text>
-        <text x="608" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5" fontFamily="sans-serif">
           Pydantic Validation
         </text>
+        <text x="258" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+          Docker Compose Host
+        </text>
+
+        <line x1="330" y1="82" x2="362" y2="82" stroke="#60a5fa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
+
+        {/* Step 3: Celery + Redis + Gemini */}
+        <rect x="366" y="28" width="146" height="108" rx="10" fill="#0f172a" stroke="#22d3ee" strokeWidth="1.6" />
+        <text x="439" y="53" textAnchor="middle" fill="#22d3ee" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
+          3. Celery + Gemini
+        </text>
+        <text x="439" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5" fontFamily="sans-serif">
+          Redis Task Queue
+        </text>
+        <text x="439" y="91" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+          Google Gemini API
+        </text>
+        <text x="439" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+          Structured Review
+        </text>
+
+        <line x1="512" y1="82" x2="544" y2="82" stroke="#60a5fa" strokeWidth="2" markerEnd="url(#arrowViolet)" />
+
+        {/* Step 4: SQLite & Insights */}
+        <rect x="548" y="28" width="120" height="108" rx="10" fill="#0f172a" stroke="#10b981" strokeWidth="1.6" />
+        <text x="608" y="53" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontWeight="bold" fontFamily="monospace">
+          4. SQLite &amp; UI
+        </text>
+        <text x="608" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5" fontFamily="sans-serif">
+          Review History DB
+        </text>
         <text x="608" y="91" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Structured JSON
+          Pydantic JSON
         </text>
         <text x="608" y="109" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Side-Panel Report
+          AI Insights Panel
         </text>
       </svg>
       {!compact && (
         <p className="mt-2 text-xs text-slate-400">
-          <strong className="text-slate-200">Verified Implementation:</strong> Combines a Monaco Editor React frontend with a Python backend service and Pydantic response validation deployed on Render.
+          <strong className="text-slate-200">Verified Implementation:</strong> Combines a React + Monaco Editor frontend with a Python Flask API, JWT/bcrypt authentication, Redis &amp; Celery async workers, Google Gemini API analysis, Pydantic validation, and SQLite review history containerized with Docker Compose.
         </p>
       )}
     </div>

@@ -2,7 +2,7 @@
 
 ## 1. High-Level Overview
 
-The **Ujjwal Pradip Patil AI/ML Engineer Portfolio** (`ujjwal.ai`) is a full-stack web application designed with a clean separation between a static-deployable **React + TypeScript + Vite** frontend and a modular **Python FastAPI + SQLite/SQLAlchemy** backend service.
+The **Ujjwal Pradip Patil Portfolio** (`ujjwal.ai` — **Python Developer | Generative AI | LLM Applications**) is a full-stack web application designed with a clean separation between a static-deployable **React + TypeScript + Vite** frontend and a modular **Python FastAPI + SQLite/SQLAlchemy** backend service.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -34,9 +34,9 @@ The **Ujjwal Pradip Patil AI/ML Engineer Portfolio** (`ujjwal.ai`) is a full-sta
 - **Framework & Tooling**: React 18, Vite 5, TypeScript (Strict Mode), Tailwind CSS, Framer Motion, React Router v6, and Lucide React icons.
 - **Content-Code Separation**: All profile identity strings, featured/secondary project descriptions, workflow steps, skill groups, internship history, education, certifications, and research publication metadata live in `frontend/src/data/portfolioData.ts` typed by `frontend/src/types/portfolio.ts`.
 - **Custom Architecture Diagrams (`ArchitectureDiagram.tsx`)**:
-  - **MoodMate**: Illustrates the 4-stage pipeline from React 19 multilingual input (Marathi/Hindi/English + Supabase JWT) -> FastAPI + SlowAPI + Pydantic -> Fine-tuned `XLM-RoBERTa` (PyTorch) -> Supabase PostgreSQL with Row-Level Security.
-  - **DocuChat**: Illustrates the RAG pipeline from PDF upload (`PyPDFLoader`) -> `RecursiveCharacterTextSplitter` -> `sentence-transformers/all-MiniLM-L6-v2` -> `FAISS` top-k retrieval -> `HuggingFaceEndpoint` grounded prompt -> Streamlit answer with page citations.
-  - **CodeNova**: Illustrates Monaco Code Editor input -> Python REST API -> Engineered LLM code review prompt -> Pydantic schema validation -> AI Insights UI.
+  - **DocuChat**: Illustrates the RAG pipeline from PDF upload (`PyPDFLoader`) -> `RecursiveCharacterTextSplitter` -> `Sentence Transformers` (`all-MiniLM-L6-v2`) -> `FAISS` top-k retrieval -> `HuggingFaceEndpoint` grounded prompt -> Streamlit answer with page citations.
+  - **CodeNova**: Illustrates React + Vite + Monaco Editor input (with JWT session auth) -> Python Flask REST API (JWT + bcrypt + Pydantic) -> Celery + Redis async queue + Google Gemini API -> SQLite review history & AI Insights UI.
+  - **MoodMate**: Illustrates the 4-stage pipeline from React client (Marathi/Hindi/English + Supabase Auth) -> FastAPI + SlowAPI + Pydantic -> Fine-tuned `XLM-RoBERTa` (PyTorch) -> Supabase PostgreSQL with Row-Level Security.
 - **Accessibility & Motion Design**:
   - Respects `prefers-reduced-motion` via CSS media queries and the `useReducedMotion` hook in `Reveal.tsx`.
   - Keyboard-accessible case-study modal (`Escape` key listener, backdrop click close, `aria-modal="true"`, semantic headings) plus dedicated `/projects/:slug` routes.

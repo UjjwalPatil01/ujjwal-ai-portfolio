@@ -56,11 +56,11 @@ export const Hero: React.FC = () => {
                 <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.12]">
                   Building practical{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400">
-                    AI systems
+                    Python backends
                   </span>
-                  , intelligent applications, and scalable{' '}
+                  , RAG pipelines, and{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-                    Python backends.
+                    LLM applications.
                   </span>
                 </h1>
               </div>

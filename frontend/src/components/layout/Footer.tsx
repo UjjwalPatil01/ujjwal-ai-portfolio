@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
           </p>
           <div className="inline-flex items-center gap-2 text-slate-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-            <span>Pune, India • Open to Entry-Level AI/ML &amp; Python Backend Roles</span>
+            <span>Pune, India • Open to Python Backend &amp; Junior GenAI Roles</span>
           </div>
         </div>
       </div>

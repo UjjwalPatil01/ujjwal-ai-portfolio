@@ -13,29 +13,29 @@ const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 'ingest',
     label: '01. Input & Ingestion Layer',
-    sublabel: 'Multilingual Text • PDF Chunks • Source Code',
-    tech: 'PyPDFLoader • RecursiveSplitter • Monaco Input',
+    sublabel: 'PDF Documents • Source Code • Multilingual Text',
+    tech: 'PyPDFLoader • RecursiveSplitter • Monaco Editor',
     status: 'READY',
   },
   {
     id: 'gateway',
-    label: '02. Python API & Auth Gateway',
-    sublabel: 'Async Routing • Schema Validation • Rate Limiting',
-    tech: 'FastAPI • Flask • Pydantic • Supabase JWT',
+    label: '02. Python API & Task Queue',
+    sublabel: 'REST Endpoints • JWT Auth • Async Workers',
+    tech: 'Flask • FastAPI • Pydantic • Celery & Redis',
     status: 'ACTIVE',
   },
   {
     id: 'inference',
-    label: '03. Model & Vector Inference Engine',
-    sublabel: 'Transformer Classification • Top-K RAG Retrieval',
-    tech: 'XLM-RoBERTa • LangChain • FAISS • Gemini LLM',
-    status: 'INFERENCING',
+    label: '03. RAG & LLM Orchestration',
+    sublabel: 'Vector Search • Grounded Prompting • NLP Inference',
+    tech: 'LangChain • FAISS • Google Gemini • Hugging Face',
+    status: 'RUNNING',
   },
   {
     id: 'output',
     label: '04. Grounded Output & Persistence',
-    sublabel: 'Page Citations • Sentiment Telemetry • Structured JSON',
-    tech: 'PostgreSQL • SQLite • Recharts • Streamlit',
+    sublabel: 'Page Citations • Structured Reviews • SQL History',
+    tech: 'SQLite • PostgreSQL • Supabase • Streamlit',
     status: 'VERIFIED',
   },
 ];
@@ -181,7 +181,7 @@ export const HeroNeuralVisual: React.FC = () => {
               strokeWidth="2"
             />
             <text x="0" y="-3" textAnchor="middle" fill="#22d3ee" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
-              FastAPI
+              Flask/API
             </text>
             <text x="0" y="10" textAnchor="middle" fill="#cbd5e1" fontSize="7.5" fontFamily="monospace">
               Pydantic
@@ -201,10 +201,10 @@ export const HeroNeuralVisual: React.FC = () => {
               strokeWidth="1.8"
             />
             <text x="0" y="-2" textAnchor="middle" fill="#93c5fd" fontSize="8.5" fontWeight="bold" fontFamily="monospace">
-              XLM-RoBERTa
+              Gemini + HF
             </text>
             <text x="0" y="10" textAnchor="middle" fill="#94a3b8" fontSize="7.5" fontFamily="monospace">
-              PyTorch NLP
+              LLM &amp; NLP
             </text>
           </g>
 
@@ -286,21 +286,21 @@ export const HeroNeuralVisual: React.FC = () => {
       <div className="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-center">
         <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800/70">
           <div className="text-xs font-mono text-cyan-300 flex items-center justify-center gap-1">
-            <Layers className="w-3.5 h-3.5" /> RAG + NLP
+            <Layers className="w-3.5 h-3.5" /> RAG &amp; LLMs
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">LangChain & XLM-R</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">LangChain &amp; Gemini</div>
         </div>
         <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800/70">
           <div className="text-xs font-mono text-blue-300 flex items-center justify-center gap-1">
-            <Cpu className="w-3.5 h-3.5" /> FastAPI / Flask
+            <Cpu className="w-3.5 h-3.5" /> Flask &amp; FastAPI
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Pydantic Schemas</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">Pydantic &amp; Celery</div>
         </div>
         <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800/70">
           <div className="text-xs font-mono text-violet-300 flex items-center justify-center gap-1">
-            <Database className="w-3.5 h-3.5" /> SQL & Auth
+            <Database className="w-3.5 h-3.5" /> SQL &amp; Auth
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Supabase & SQLite</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">SQLite &amp; Supabase</div>
         </div>
       </div>
     </div>

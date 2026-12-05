@@ -17,9 +17,9 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Featured Engineering Work"
-            title="Applied AI Systems, RAG Pipelines & Backend Services"
-            description="Each project below is grounded in verifiable source code and live deployments, detailing the problem addressed, system architecture, and my personal engineering contributions."
+            eyebrow="Featured Projects"
+            title="Python Backends, RAG Pipelines & LLM Applications"
+            description="Project work grounded in verified GitHub repositories and live deployments, highlighting the problems solved, system architecture, and my engineering contributions."
           />
         </Reveal>
 

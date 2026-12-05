@@ -19,6 +19,10 @@ export const HomePage: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
+    document.title = 'Ujjwal Pradip Patil — Python Developer | Generative AI | LLM Applications';
+  }, []);
+
+  useEffect(() => {
     if (location.hash) {
       const elementId = location.hash.replace('#', '');
       const element = document.getElementById(elementId);

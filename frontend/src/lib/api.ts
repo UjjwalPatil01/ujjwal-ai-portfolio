@@ -26,7 +26,7 @@ function getApiBaseUrl(): string {
 export async function checkBackendHealth(): Promise<HealthApiResponse | null> {
   const baseUrl = getApiBaseUrl();
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
   try {
     const response = await fetch(`${baseUrl}/api/health`, {
@@ -50,7 +50,7 @@ export async function submitContactMessage(
 ): Promise<ContactApiResponse> {
   const baseUrl = getApiBaseUrl();
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
 
   let response: Response;
   try {

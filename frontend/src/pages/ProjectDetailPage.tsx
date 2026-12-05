@@ -21,7 +21,12 @@ export const ProjectDetailPage: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (project) {
+      document.title = `${project.title} — Ujjwal Pradip Patil | ujjwal.ai`;
+    } else {
+      document.title = 'Project Not Found — Ujjwal Pradip Patil | ujjwal.ai';
+    }
+  }, [slug, project]);
 
   if (!project) {
     return (

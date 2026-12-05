@@ -12,10 +12,10 @@ export const TechProofStrip: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 block">
-              Verified Stack &amp; Focus
+              Core Stack &amp; Focus
             </span>
             <span className="text-xs text-slate-400">
-              Grounded in public repositories &amp; published research
+              Verified across public repositories
             </span>
           </div>
 

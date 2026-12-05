@@ -101,16 +101,20 @@ export interface EducationItem {
   highlights: string[];
 }
 
+export type CertificationCategory = 'assessment' | 'certification' | 'internship';
+
 export interface CertificationItem {
   id: string;
   name: string;
   issuer: string;
   date: string;
+  category: CertificationCategory;
+  categoryLabel: string;
   badgeText: string;
   description: string;
   metrics?: string[];
-  credentialUrl: string;
-  actionLabel: string;
+  credentialUrl?: string;
+  actionLabel?: string;
 }
 
 export interface ResearchPublication {

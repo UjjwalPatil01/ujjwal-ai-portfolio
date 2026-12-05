@@ -1,14 +1,15 @@
 import React from 'react';
-import { BrainCircuit, Cpu, Database, Server, Wrench } from 'lucide-react';
+import { BrainCircuit, Code2, Cpu, Database, Layout, Server, Wrench } from 'lucide-react';
 import { skillGroups } from '../../data/portfolioData';
 import { Reveal } from '../animations/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
-  BrainCircuit: <BrainCircuit className="w-5 h-5 text-cyan-400" />,
+  Code2: <Code2 className="w-5 h-5 text-cyan-400" />,
   Server: <Server className="w-5 h-5 text-blue-400" />,
-  Cpu: <Cpu className="w-5 h-5 text-violet-400" />,
+  BrainCircuit: <BrainCircuit className="w-5 h-5 text-violet-400" />,
   Database: <Database className="w-5 h-5 text-emerald-400" />,
+  Layout: <Layout className="w-5 h-5 text-sky-400" />,
   Wrench: <Wrench className="w-5 h-5 text-amber-400" />,
 };
 
@@ -23,18 +24,14 @@ export const Skills: React.FC = () => {
         <Reveal>
           <SectionHeading
             eyebrow="Skills & Technology Stack"
-            title="Verified Engineering Capabilities by Domain"
-            description="Every technology listed below is backed by coursework, public repositories, or technical assessments—presented with its practical usage context rather than arbitrary percentage bars."
+            title="Technical Skills Grounded in Project Implementation"
+            description="Organized around my core strengths in Python, backend APIs, and Generative AI, with project-level ML and queue technologies clearly scoped to where I used them."
           />
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillGroups.map((group, idx) => (
-            <Reveal
-              key={group.id}
-              delay={idx * 0.05}
-              className={idx === 0 ? 'lg:col-span-2' : ''}
-            >
+            <Reveal key={group.id} delay={idx * 0.05}>
               <div className="h-full rounded-2xl glass-panel p-6 sm:p-7 border border-slate-800/90 hover:border-cyan-500/35 transition-colors">
                 <div className="flex items-start gap-3.5 mb-5">
                   <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 shrink-0">
@@ -46,11 +43,7 @@ export const Skills: React.FC = () => {
                   </div>
                 </div>
 
-                <div
-                  className={`grid gap-3 ${
-                    idx === 0 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-                  }`}
-                >
+                <div className="grid grid-cols-1 gap-3">
                   {group.skills.map((skill) => (
                     <div
                       key={skill.name}
